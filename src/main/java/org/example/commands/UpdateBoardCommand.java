@@ -6,7 +6,7 @@ import org.example.PawnColor;
 
 @AllArgsConstructor
 @Data
-public class UpdateBoardCommand {
+public class UpdateBoardCommand extends Command {
     private PawnColor[][] board;
     private PawnColor currentTurn;
 }

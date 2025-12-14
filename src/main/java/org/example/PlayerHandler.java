@@ -37,7 +37,7 @@ public class PlayerHandler implements Runnable{
             handleGame();
 
         } catch (Exception e) {
-            log.error("Player {} disconnected unexpectedly: {}", playerColor, e.getMessage());
+            log.warn("Player {} disconnected unexpectedly: {}", playerColor, e.getMessage());
         } finally {
             closeConnection();
         }
@@ -63,7 +63,8 @@ public class PlayerHandler implements Runnable{
                 log.trace("Received {} from client {}", CreateGameCommand.class.getName(), this.getPlayerAddress());
 
                 game = GameManager.getInstance().createGame(this);
-                sendMessage(new GameStartedCommand(game.getId(), game.getBoardSize(), game.getPlayerColor(this), false));
+
+                sendMessage(new GameStartedCommand(game.getId(), game.getBoardSize(), game.getPlayerColor(this), game.getCurrentTurn(), false));
 
                 log.trace("Successfully created new game and sent {} to client {}", GameStartedCommand.class.getName(), this.getPlayerAddress());
 
@@ -73,6 +74,9 @@ public class PlayerHandler implements Runnable{
                 log.trace("Received {} from client {}", JoinGameCommand.class.getName(), this.getPlayerAddress());
 
                 game = GameManager.getInstance().joinGame(joinGameCommand.getId(), this);
+
+                game.checkForGameStart();
+
                 if (game == null) {
                     log.warn("Client {} tried to join non-existing game with id {}", this.getPlayerAddress(), joinGameCommand.getId());
 
@@ -80,9 +84,6 @@ public class PlayerHandler implements Runnable{
 
                     continue;
                 }
-
-                sendMessage(new GameStartedCommand(game.getId(), game.getBoardSize(), game.getPlayerColor(this), true));
-                game.getPlayer2().notifyAboutGameReady();
 
                 log.trace("Successfully joined existing game and sent {} to client {}", GameStartedCommand.class.getName(), this.getPlayerAddress());
 
@@ -110,7 +111,7 @@ public class PlayerHandler implements Runnable{
     }
 
     public void notifyAboutGameReady() {
-        sendMessage(new GameStartedCommand(game.getId(), game.getBoardSize(), game.getPlayerColor(this), true));
+        sendMessage(new GameStartedCommand(game.getId(), game.getBoardSize(), game.getPlayerColor(this), game.getCurrentTurn(), true));
     }
 
     public void updateBoard() {

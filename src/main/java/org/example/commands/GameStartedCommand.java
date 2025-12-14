@@ -7,9 +7,10 @@ import org.example.PawnColor;
 
 @AllArgsConstructor
 @Data
-public class GameStartedCommand {
+public class GameStartedCommand extends Command {
     private String gameId;
     private int boardSize;
     private PawnColor playerColor;
+    private PawnColor firstTurn;
     private boolean hasTwoPlayers;
 }

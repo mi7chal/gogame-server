@@ -5,6 +5,6 @@ import lombok.Data;
 
 @Data
 @AllArgsConstructor
-public class ErrorMessageCommand {
+public class ErrorMessageCommand extends Command {
     private String message;
 }

@@ -4,12 +4,10 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.io.Serializable;
-
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class MoveCommand implements Serializable {
+public class MoveCommand extends Command {
     private int x;
     private int y;
     private String code;

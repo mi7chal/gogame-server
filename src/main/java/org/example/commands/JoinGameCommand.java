@@ -1,8 +1,10 @@
 package org.example.commands;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
 
 @Data
-public class JoinGameCommand {
+@AllArgsConstructor
+public class JoinGameCommand extends Command {
     private String id;
 }

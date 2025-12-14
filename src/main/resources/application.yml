@@ -4,5 +4,5 @@ server:
 
 game:
   codeLength: 6
-  boardSize: 19
+  boardSize: 9
   komi: 6.5

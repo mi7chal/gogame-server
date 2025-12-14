@@ -29,7 +29,7 @@ public class GameManager {
         GoGame game = new GoGame(config.getGame().getBoardSize(), config.getGame().getCodeLength());
         game.setPlayer1(player1);
 
-        games.put(game.getId(), game);
+        games.put(game.getId().trim(), game);
 
         log.debug("New game with ID {} created for player {}, with board size {}", game.getId(), player1.getPlayerAddress(), config.getGame().getBoardSize());
 
@@ -50,12 +50,12 @@ public class GameManager {
 
         log.trace("Player {} is attempting to join game with ID {}", player2.getPlayerAddress(), gameId);
 
-        GoGame game = games.get(gameId);
+        GoGame game = games.get(gameId.trim());
 
         if (game == null) {
             log.debug("Game with ID {} not found for player {}. Join attempt failed.", gameId, player2.getPlayerAddress());
 
-            throw new IllegalArgumentException("Game with ID " + gameId + " does not exist.");
+            return null;
         } else if (game.getPlayer2() != null) {
             log.debug("Game with ID {} is already full. Player {} cannot join.", gameId, player2.getPlayerAddress());
 

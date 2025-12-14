@@ -8,9 +8,9 @@
         </encoder>
     </appender>
 
-    <logger name="com.go" level="DEBUG" />
+    <logger name="com.go" level="TRACE" />
 
-    <root level="INFO">
+    <root level="TRACE">
         <appender-ref ref="CONSOLE" />
     </root>
 

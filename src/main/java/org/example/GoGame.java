@@ -27,6 +27,23 @@ public class GoGame {
         this.id = StringUtils.generateRandomNumericString(idLength);
     }
 
+    public void checkForGameStart() {
+        log.trace("Checking for game start in game {}", this.getId());
+
+        if(hasTwoPlayers()) {
+            log.trace("Game {} has two players. Notifying players about game start.", this.getId());
+
+            player1.notifyAboutGameReady();
+            player2.notifyAboutGameReady();
+
+            log.debug("Game {} has started with two players: {} and {}. Info sent", this.getId(), player1.getPlayerAddress(), player2.getPlayerAddress());
+        } else {
+            log.trace("Game {} does not have two players yet. Current players: {} and {}", this.getId(),
+                    player1 != null ? player1.getPlayerAddress() : "null",
+                    player2 != null ? player2.getPlayerAddress() : "null");
+        }
+    }
+
     public synchronized void setPlayer1(PlayerHandler player1) {
         assert player1 != null : "Player1 cannot be null";
 
@@ -66,7 +83,7 @@ public class GoGame {
      * @return the color of the player
      * @throws IllegalArgumentException if the player is not part of this game
      */
-    public PawnColor getPlayerColor(PlayerHandler player) {
+    public synchronized PawnColor getPlayerColor(PlayerHandler player) {
         // for now player1 is always black. May change in future.
 
         if (player.equals(player1)) {

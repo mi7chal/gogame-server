@@ -1,0 +1,17 @@
+<configuration>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>
+                %d{yyyy-MM-dd HH:mm:ss.SSS} %highlight(%-5level) --- %magenta([%15.15thread]) %cyan(%-40.40logger{39}) : %msg%n
+            </pattern>
+        </encoder>
+    </appender>
+
+    <logger name="com.go" level="TRACE" />
+
+    <root level="TRACE">
+        <appender-ref ref="CONSOLE" />
+    </root>
+
+</configuration>

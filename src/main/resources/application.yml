@@ -1,0 +1,8 @@
+server:
+  port: 8123
+  host: "localhost"
+
+game:
+  codeLength: 6
+  boardSize: 9
+  komi: 6.5
